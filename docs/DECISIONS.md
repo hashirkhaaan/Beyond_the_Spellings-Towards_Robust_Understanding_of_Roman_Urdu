@@ -71,3 +71,11 @@ This file records research and technical decisions. New decisions should be appe
 - **Decision:** Dataset replacement, research-question changes, external API use, substantial label edits/exclusions, expensive model additions, and novelty/statistical claims require student approval.
 - **Rationale:** The student owns the project and must be able to defend it.
 - **Consequence:** The agent may make routine engineering choices but must record nontrivial decisions.
+
+
+## ADR-011 — Notebook-only implementation
+
+- **Status:** Accepted
+- **Decision:** All project-owned Python implementation must be written in Jupyter notebooks (`.ipynb`). Do not create standalone `.py` files, Python scripts, a `src/` package, a separate `tests/` package, or an `app.py`/Streamlit app.
+- **Rationale:** The student wants the entire ML/NLP implementation to remain visible, executable, and explainable in notebooks as part of the academic learning process.
+- **Consequence:** Organize the work into numbered phase notebooks; explain code in Markdown cells; add validation/assertion cells; run every notebook from a clean kernel using Restart Kernel and Run All; persist intermediate results as documented CSV/JSON/model artifacts. The interactive demo must also run in a notebook. This trades some modularity and conventional software packaging for transparency and a notebook-centered workflow.

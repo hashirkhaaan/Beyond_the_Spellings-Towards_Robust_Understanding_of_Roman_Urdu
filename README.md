@@ -1,7 +1,7 @@
 # Beyond the Spellings
 ## Towards Robust Understanding of Roman Urdu
 
-**Project type:** Semester Machine Learning / NLP project  
+**Project type:** Semester Machine Learning / NLP research project  
 **Status:** Planning and implementation in progress  
 **Primary research question:** Does Roman Urdu spelling normalization improve downstream sentiment classification, particularly when reviews contain spelling variants that were not seen during normalizer training?
 
@@ -18,11 +18,13 @@ Roman Urdu has no universally enforced spelling standard. The same intended word
 3. Build and evaluate a character-based ML normalizer.
 4. Compare sentiment classification on raw and normalized text using identical data splits.
 5. Evaluate robustness under held-out and controlled spelling variations.
-6. Deliver a small Streamlit demonstration backed by the tested project code.
+6. Keep **all project implementation code inside Jupyter notebooks (`.ipynb`)** and provide a notebook-based interactive demonstration.
 
 ### Scope boundaries
 
 The MVP is **not** a translator, Urdu-script transliterator, grammar corrector, semantic paraphraser, or general-purpose language model. Unknown words, English code-mixed tokens, names, numbers, URLs, hashtags, emoji, punctuation, and negation must be preserved unless a tested and documented rule says otherwise.
+
+**Notebook-only implementation rule:** Do not create standalone project `.py` source files, Python scripts, a `src/` package, a `tests/` package, or a Streamlit `app.py`. Put Python implementation in clearly organized notebook code cells. Use Markdown cells to explain each stage. Use assertions and validation cells inside notebooks instead of a separate test suite. Supporting non-code files such as `requirements.txt`, CSV/JSON manifests, model artifacts, plots, and Markdown documentation are allowed.
 
 ## 2. Research contribution
 
@@ -51,29 +53,25 @@ Keep original downloads unchanged in `data/raw/`. Do not commit source datasets 
 ├── AGENTS.md                    # Mandatory instructions for coding agents
 ├── README.md                    # Project overview and setup
 ├── START_HERE_AGENT_PROMPT.md   # Initial prompt for the coding agent
-├── docs/
-│   ├── PROJECT_CONTEXT.md
-│   ├── PRD.md
-│   ├── ARCHITECTURE.md
-│   ├── DECISIONS.md
-│   ├── IMPLEMENTATION_PLAN.md
-│   ├── EXPERIMENT_PROTOCOL.md
-│   ├── DATA_CARD.md
-│   ├── HUMAN_TASKS.md
-│   ├── RESEARCH_NOTES.md
-│   └── CHANGELOG.md
+├── docs/                        # Research, design, and implementation documentation
 ├── data/
 │   ├── raw/                     # Local original downloads; never edit/commit
 │   └── processed/               # Reproducibly generated data; normally ignored
-├── notebooks/                   # EDA and exploratory analysis
-├── src/                         # Reusable project code
-├── tests/                       # Unit and integration tests
+├── notebooks/
+│   ├── 00_environment_and_data_audit.ipynb
+│   ├── 01_preprocessing_and_lexicon.ipynb
+│   ├── 02_lexical_splits_and_baselines.ipynb
+│   ├── 03_character_tfidf_knn_normalizer.ipynb
+│   ├── 04_sentiment_classification.ipynb
+│   ├── 05_robustness_experiments.ipynb
+│   └── 06_interactive_demo.ipynb
 ├── models/                      # Locally generated model artifacts
-├── reports/
-│   ├── figures/                 # Curated report figures may be committed
-│   └── results/                 # Machine-generated experiment outputs
-└── app/                         # Streamlit demo
+└── reports/
+    ├── figures/                 # Curated report figures may be committed
+    └── results/                 # Machine-generated experiment outputs
 ```
+
+The numbered notebooks are the implementation source of truth. Execute each notebook from top to bottom using **Restart Kernel and Run All**. Do not rely on variables left over from a previous interactive session. Persist intermediate outputs in documented files under `data/processed/`, `models/`, or `reports/` so later notebooks can run independently after their prerequisites have been executed.
 
 Markdown documentation is intentional and should normally be committed. Do **not** add a blanket `*.md` rule to `.gitignore`.
 
@@ -82,6 +80,7 @@ Markdown documentation is intentional and should normally be committed. Do **not
 ### Prerequisites
 
 - Python 3.10 or newer (confirm the installed version before choosing dependencies).
+- JupyterLab or Jupyter Notebook.
 - Git.
 - A virtual environment.
 - No GPU, paid API, or cloud account is required for the MVP.
@@ -102,12 +101,14 @@ If PowerShell blocks activation, use Command Prompt:
 .venv\Scripts\activate.bat
 ```
 
-### Install dependencies
+### Install dependencies and launch Jupyter
 
-The implementation agent must create and maintain `requirements.txt` (or `pyproject.toml`) after checking compatibility. Once it exists:
+The implementation agent must create and maintain `requirements.txt` after checking compatibility. Once it exists:
 
 ```powershell
 python -m pip install -r requirements.txt
+python -m pip install jupyterlab
+jupyter lab
 ```
 
 Do not install speculative or unused packages. Keep the dependency list minimal and record the Python/package versions used for final experiments.
@@ -116,7 +117,7 @@ Do not install speculative or unused packages. Keep the dependency list minimal 
 
 After downloading the datasets, place the original files under `data/raw/`. Keep their original filenames. Do not rename, edit, or overwrite source files unless a separate copy is made and the change is documented.
 
-The agent must inspect the actual files and produce a data manifest before writing assumptions about their schemas into code. The manifest should contain source, retrieval date, version, license, filename, checksum, observed shape, sheet/column names, dtypes, missing-value counts, duplicate counts, and label values where applicable.
+The agent must inspect the actual files and produce a data manifest before writing assumptions about their schemas into notebook code. The manifest should contain source, retrieval date, version, license, filename, checksum, observed shape, sheet/column names, dtypes, missing-value counts, duplicate counts, and label values where applicable.
 
 ## 7. Implementation workflow
 
@@ -129,9 +130,9 @@ Follow [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) in order. Wo
 5. Character-based ML normalizer.
 6. Raw and normalized sentiment classifiers.
 7. Held-out spelling and corruption robustness experiments.
-8. Streamlit demo, tests, and final documentation.
+8. Notebook-based interactive demonstration, validation cells, and final documentation.
 
-The coding agent must explain each completed task: what changed, why, where it changed, commands run, test results, limitations, and what the student should do next. See `AGENTS.md`.
+The coding agent must explain each completed task: what changed, why, where it changed, commands run, checks/results, limitations, and what the student should do next. See `AGENTS.md`.
 
 ## 8. Reproducibility and research integrity
 
@@ -141,18 +142,19 @@ The coding agent must explain each completed task: what changed, why, where it c
 - Use identical sentiment split indices for raw and normalized comparisons.
 - Do not tune thresholds or hyperparameters against the final test set.
 - Preserve ambiguous mappings for review or exclude/report them explicitly; do not silently choose a target.
-- Record configurations, dataset hashes, code commit, and metrics for each experiment.
+- Record configurations, dataset hashes, Git commit, and metrics for each experiment.
 - Never fabricate metrics or claim that a model improved without measured evidence.
+- Run every notebook from a clean kernel before treating its outputs as final evidence.
 
 See [`docs/EXPERIMENT_PROTOCOL.md`](docs/EXPERIMENT_PROTOCOL.md) for the full protocol.
 
 ## 9. Running the project
 
-Exact commands for data inspection, preprocessing, training, evaluation, tests, and Streamlit will be added by the implementation agent after those entry points exist and have been tested. Do not assume a command works until it has been run successfully and documented.
+The exact notebook execution order and package setup will be documented after the notebooks exist and have been verified. The expected workflow is to launch JupyterLab, open the numbered notebook, select the correct kernel, and use **Restart Kernel and Run All**. Do not claim a notebook is reproducible until it has been run successfully from a clean kernel with the documented inputs.
 
 ## 10. Git guidance
 
-Commit source code, tests, documentation, configuration, and curated report assets. Do not commit virtual environments, secrets, raw datasets, processed data, caches, or locally generated model binaries by default.
+Commit notebooks, Markdown documentation, configuration, requirements, and curated report assets. Do not commit virtual environments, secrets, raw datasets, processed data, caches, or locally generated model binaries by default. Review notebook diffs carefully because outputs can contain large data samples or local paths; clear unnecessary outputs before committing.
 
 Suggested initial commit after reviewing the starter pack:
 
@@ -162,11 +164,11 @@ git add README.md .gitignore AGENTS.md START_HERE_AGENT_PROMPT.md docs/
 git commit -m "docs: add project plan and agent instructions"
 ```
 
-Then commit implementation in small, meaningful units, for example:
+Then commit notebook implementation in small, meaningful units, for example:
 
 ```bash
-git add src/ tests/ requirements.txt
-git commit -m "feat: add dataset inspection and preprocessing"
+git add notebooks/ requirements.txt
+git commit -m "feat: add notebook-based dataset audit"
 ```
 
 Only stage paths you have reviewed. Before every commit, inspect `git status` and `git diff --staged`.
@@ -176,7 +178,7 @@ Only stage paths you have reviewed. Before every commit, inspect `git status` an
 - [`AGENTS.md`](AGENTS.md): rules and boundaries for coding agents.
 - [`docs/PRD.md`](docs/PRD.md): product requirements and acceptance criteria.
 - [`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md): problem, goals, and context.
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): intended software/ML structure.
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): intended notebook and ML structure.
 - [`docs/DECISIONS.md`](docs/DECISIONS.md): recorded technical and research decisions.
 - [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md): ordered implementation tasks.
 - [`docs/EXPERIMENT_PROTOCOL.md`](docs/EXPERIMENT_PROTOCOL.md): splits, metrics, and leakage controls.

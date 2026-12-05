@@ -29,7 +29,7 @@ In scope:
 - Three-class sentiment classification using the UCI dataset, if schema and labels match its official description.
 - Controlled spelling corruption using held-out variations from RUWV-NSR.
 - CPU-friendly classical ML and optional small neural extension.
-- Reproducible experiments and a local Streamlit demonstration.
+- Reproducible notebook-based experiments and a local interactive Jupyter notebook demonstration.
 
 Out of scope for the MVP:
 - Urdu script transliteration.

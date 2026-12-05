@@ -32,7 +32,7 @@ If instructions conflict, follow this priority: explicit user instruction in the
 - Never fabricate, synthesize, or pretend to have downloaded source files.
 - Never infer a file's schema from a dataset description. Inspect the actual downloaded file, sheet names, columns, dtypes, sample rows, null counts, duplicates, and labels first.
 - Keep downloaded originals unchanged in `data/raw/`. Do not overwrite or edit them.
-- Save transformations into `data/processed/` using deterministic scripts.
+- Save transformations into `data/processed/` using deterministic notebook cells.
 - Record the source URL, retrieval date, dataset version, license, filename, SHA-256 checksum, and observed shape/schema in a data manifest.
 - Do not commit source datasets or sensitive personal data to Git. Keep `data/raw/`, `data/processed/`, generated models, caches, and local environment files ignored unless the student explicitly asks otherwise.
 - Do not upload project data to external services or third-party APIs.
@@ -74,15 +74,21 @@ If instructions conflict, follow this priority: explicit user instruction in the
 ## 7. Engineering quality
 
 - Python 3.10+ unless the student's environment requires another version; document the chosen version.
-- Prefer small, typed, documented functions and explicit configuration over monolithic notebooks.
-- Keep notebooks for exploration; move reusable logic into `src/`.
-- Use deterministic random seeds and expose them in configuration/CLI.
-- Add unit tests for preprocessing, lexical mapping conflicts, normalization fallback, split integrity, perturbation determinism, and metric calculation.
-- Add a `requirements.txt` or `pyproject.toml` with pinned or bounded dependencies after verifying compatibility.
+- **Notebook-only is a locked implementation constraint:** all project-owned Python implementation must live in `.ipynb` code cells. Do not create standalone `.py` files, Python scripts, `src/`, `tests/`, or `app/` source code.
+- Organize implementation into numbered, phase-focused notebooks. Use Markdown cells to explain the purpose, inputs, outputs, algorithms, and decisions before or after meaningful code sections.
+- Prefer small, documented functions inside notebook cells over giant opaque cells. Avoid unnecessary duplication, but do not introduce `.py` helper modules to achieve reuse.
+- Every notebook must run top-to-bottom from a clean kernel using **Restart Kernel and Run All**. Do not rely on hidden state, manual cell execution order, or variables from another notebook session.
+- Persist intermediate artifacts (CSV/JSON/model files) to documented paths so later notebooks can load them after their prerequisites have run.
+- Use deterministic random seeds and define them visibly near the top of each experiment notebook.
+- Put validation checks and test-like assertions in notebook cells. Cover preprocessing, lexical mapping conflicts, normalization fallback, split integrity, perturbation determinism, and metric calculations. Record their outputs.
+- Add a `requirements.txt` with pinned or bounded dependencies after verifying compatibility. Supporting config, data manifests, CSV/JSON results, plots, and model artifacts are allowed; they are not standalone source-code modules.
 - Use CPU-friendly methods by default. Do not require a GPU, paid API, cloud account, or large language model for the MVP.
 - Do not add unnecessary frameworks, abstractions, agent frameworks, databases, or deployment infrastructure.
-- Keep Streamlit UI thin: it should call the same tested functions used by experiments.
-- Handle missing model artifacts gracefully with a clear setup/run instruction.
+- The demonstration must run inside a notebook (for example, with `ipywidgets`). Do not create a Streamlit app or separate application entry-point script.
+- Handle missing model artifacts gracefully with a clear notebook setup/run instruction.
+
+### Notebook-only restriction (must follow)
+The student explicitly requires that implementation be done only in Jupyter notebooks, not standalone `.py` files. This instruction overrides any older reference in this repository to `src/`, Python scripts, `tests/`, `app.py`, or Streamlit. Do not create `.py` project files even as a convenience. If a requested library or workflow appears to require a script, find a notebook-compatible way to demonstrate it or explain the limitation and ask before changing this constraint.
 
 ## 8. Student learning requirements
 
@@ -137,15 +143,14 @@ At the end of each response, include a short **"Explain it back"** section with 
 ## 11. Final deliverable requirements
 
 The final repository must contain:
-- reproducible data inspection/preprocessing scripts;
+- reproducible, numbered Jupyter notebooks for data inspection, preprocessing, modeling, and evaluation;
 - a data manifest and attribution;
-- baseline and ML normalizer implementations;
+- baseline and ML normalizer implementations inside notebook cells;
 - leakage-safe split generation;
 - raw and normalized sentiment pipelines;
 - controlled spelling-perturbation experiments;
-- evaluation metrics and generated result tables/figures;
-- tests;
-- a simple Streamlit demo;
+- evaluation metrics, notebook assertions, and generated result tables/figures;
+- a notebook-based interactive demo;
 - exact setup/run instructions;
 - a report-ready methodology/results summary that clearly labels unknowns and limitations.
 

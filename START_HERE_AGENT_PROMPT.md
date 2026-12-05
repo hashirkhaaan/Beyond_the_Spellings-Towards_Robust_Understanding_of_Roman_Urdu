@@ -24,3 +24,6 @@ At the end of Phase 0/1, provide:
 7. what the student must do/approve next.
 
 Stop after Phase 1. Do not begin model implementation until the student has reviewed the data audit and approved H1.
+
+
+**Additional locked implementation constraint from the student:** Build the project only in Jupyter notebooks (`.ipynb`). Do not create standalone `.py` files, Python scripts, `src/`, `tests/`, `app.py`, or Streamlit code. Put project Python code in numbered notebook code cells, validation checks in notebook assertion cells, and use a notebook-based interactive demo. Supporting Markdown, requirements, CSV/JSON data manifests/results, figures, and saved model artifacts are allowed. Update the implementation plan and architecture consistently, and do not begin coding until Phase 0/1 approval gates are satisfied.

@@ -35,7 +35,7 @@ This is the agent's execution backlog. Work in order. Keep statuses current and 
 - Support CSV and Excel files, including multiple Excel sheets.
 - Print/export filenames, sheets, shape, headers, dtypes, null counts, duplicates, small safe sample, and label distribution where applicable.
 - Avoid printing full datasets.
-- **Deliverable:** `src/data_inspection.py`, notebook `notebooks/01_data_exploration.ipynb`, `reports/results/data_audit.json`.
+- **Deliverable:** `notebooks/00_environment_and_data_audit.ipynb`, `reports/results/data_audit.json`.
 - **Acceptance:** Inspector runs on both source datasets and records observed schemas without hardcoded assumptions.
 - **Status:** NOT STARTED
 
@@ -56,15 +56,15 @@ Student confirms the files and observed columns are the intended dataset version
 - Unicode normalization policy; lowercasing for lexicon matching; strip outer whitespace.
 - Preserve meaningful characters, numbers, punctuation, URLs, emoji, and code-mixed words in sentence processing.
 - Separate token-level matching normalization from original display text.
-- **Deliverable:** `src/preprocessing.py` and unit tests.
-- **Acceptance:** Tests cover empty strings, punctuation, repeated characters, English words, numeric strings, URLs, and unknown tokens.
+- **Deliverable:** preprocessing functions and assertion cells in `notebooks/01_preprocessing_and_lexicon.ipynb`.
+- **Acceptance:** Notebook assertion cells cover empty strings, punctuation, repeated characters, English words, numeric strings, URLs, and unknown tokens.
 - **Status:** NOT STARTED
 
 ### T2.2 Build lexical variant pairs
 - Read the actual RUWV word table.
 - Convert observed variation columns into `(variant, canonical)` rows.
 - Remove nulls and exact duplicate pairs; preserve traceability.
-- **Deliverables:** `src/lexicon.py`, `data/processed/lexical_pairs.csv`.
+- **Deliverables:** lexical-pair construction cells in `notebooks/01_preprocessing_and_lexicon.ipynb`, `data/processed/lexical_pairs.csv`.
 - **Acceptance:** Output row counts reconcile with source values after documented filtering.
 - **Status:** NOT STARTED
 
@@ -88,20 +88,20 @@ Student reviews a small sample of pair mappings and conflicts, especially common
 - Hold out at least one distinct variant for test where group size permits; validation only where group size permits.
 - Exclude/flag ambiguous forms.
 - Save deterministic IDs and verify zero exact variant overlap.
-- **Deliverable:** `src/splitting.py`, `reports/results/lexical_split_manifest.json`.
-- **Acceptance:** Automated assertions prove no input-variant leakage and every lexical test target has training support.
+- **Deliverable:** split-generation cells in `notebooks/02_lexical_splits_and_baselines.ipynb`, `reports/results/lexical_split_manifest.json`.
+- **Acceptance:** Notebook assertions prove no input-variant leakage and every lexical test target has training support.
 - **Status:** NOT STARTED
 
 ### T3.2 Implement dictionary baseline
 - Lookup training variants; leave unknown forms unchanged.
-- **Deliverable:** `src/normalizers/dictionary.py` and metrics.
-- **Acceptance:** Correct on simple fixtures; unknown words preserved.
+- **Deliverable:** dictionary baseline cells in `notebooks/02_lexical_splits_and_baselines.ipynb` and metrics.
+- **Acceptance:** Notebook fixture assertions pass; unknown words are preserved.
 - **Status:** NOT STARTED
 
 ### T3.3 Implement edit-distance baseline
 - Search available canonical candidates; use acceptance threshold and best-versus-second-best margin; abstain when uncertain.
 - Evaluate threshold on validation only.
-- **Deliverable:** `src/normalizers/edit_distance.py` and metrics.
+- **Deliverable:** edit-distance baseline cells in `notebooks/02_lexical_splits_and_baselines.ipynb` and metrics.
 - **Acceptance:** No test-set threshold tuning; false corrections and coverage are reported.
 - **Status:** NOT STARTED
 
@@ -119,8 +119,8 @@ Student reviews a small sample of pair mappings and conflicts, especially common
 - Retrieve nearest training examples by cosine similarity and vote/rank canonical labels.
 - Add confidence threshold and abstention.
 - Record similarity score; do not call it calibrated probability.
-- **Deliverable:** `src/normalizers/char_knn.py`.
-- **Acceptance:** Model can fit, predict, abstain, serialize, reload, and pass unit tests.
+- **Deliverable:** normalizer implementation cells in `notebooks/03_character_tfidf_knn_normalizer.ipynb`.
+- **Acceptance:** Model can fit, predict, abstain, serialize, reload, and pass the notebook validation/assertion cells.
 - **Status:** NOT STARTED
 
 ### T4.2 Tune only on validation
@@ -134,7 +134,7 @@ Student reviews a small sample of pair mappings and conflicts, especially common
 - Evaluate all methods on exactly the same held-out lexical test set.
 - Report exact match, CER, coverage, selective accuracy, and error categories.
 - **Deliverable:** `reports/results/normalization_metrics.csv`, plots, and `reports/results/normalization_error_audit.csv`.
-- **Acceptance:** Results are reproducible from a command and test split manifest.
+- **Acceptance:** Results are reproducible by rerunning the notebook from a clean kernel with the saved split manifest.
 - **Status:** NOT STARTED
 
 ### Human gate H3
@@ -155,8 +155,8 @@ Student and/or Roman Urdu-fluent reviewer checks a disclosed sample of normaliza
 - Word TF-IDF + Logistic Regression and Linear SVM.
 - Fit vectorizers on training set only.
 - Save model configs and metrics.
-- **Deliverable:** `src/sentiment.py`, raw metrics.
-- **Acceptance:** Reproducible training/evaluation with macro-F1 and confusion matrix.
+- **Deliverable:** sentiment model cells in `notebooks/04_sentiment_classification.ipynb`, raw metrics.
+- **Acceptance:** Clean-kernel notebook execution reproduces training/evaluation with macro-F1 and confusion matrix.
 - **Status:** NOT STARTED
 
 ### T5.3 Train normalized-text models
@@ -180,8 +180,8 @@ Student and/or Roman Urdu-fluent reviewer checks a disclosed sample of normaliza
 - Replace eligible occurrences in test reviews at reproducible nominal levels (e.g. 10%, 30%, 50%).
 - Preserve labels, punctuation, and sentence structure.
 - Record actual change rates and eligible token counts.
-- **Deliverable:** `src/perturbation.py`, synthetic test manifests.
-- **Acceptance:** Unit tests prove determinism, correct eligible-token handling, and no leakage of corruption forms into normalizer training.
+- **Deliverable:** perturbation-generator cells in `notebooks/05_robustness_experiments.ipynb`, synthetic test manifests.
+- **Acceptance:** Notebook assertion cells prove determinism, correct eligible-token handling, and no leakage of corruption forms into normalizer training.
 - **Status:** NOT STARTED
 
 ### T6.2 Run robustness matrix
@@ -197,27 +197,27 @@ Student and/or Roman Urdu-fluent reviewer checks a disclosed sample of normaliza
 - **Acceptance:** Include both improvements and regressions.
 - **Status:** NOT STARTED
 
-## Phase 7 — Streamlit demonstration
+## Phase 7 — Notebook-based interactive demonstration
 
 ### T7.1 Build local UI
 - Input Roman Urdu sentence.
 - Show normalized output and token-level decisions.
 - Show sentiment label and model output; show uncertainty disclaimer.
 - Keep inputs local; no logging/storage by default.
-- **Deliverable:** `app/app.py` and run instructions.
-- **Acceptance:** UI loads trained artifacts and uses production functions from `src/` rather than duplicated logic.
+- **Deliverable:** interactive demo cells in `notebooks/06_interactive_demo.ipynb` and run instructions.
+- **Acceptance:** notebook UI loads the saved trained artifacts, reuses clearly documented notebook logic, stays local by default, and does not require a separate `.py` entry point.
 - **Status:** NOT STARTED
 
-### T7.2 Demo smoke tests
-- Test empty input, ordinary text, English/code-mixed text, unknown token, punctuation, and model files missing.
-- **Acceptance:** No crash or misleading certainty; all tests documented.
+### T7.2 Demo validation cells
+- Test empty input, ordinary text, English/code-mixed text, unknown token, punctuation, and missing model files with notebook assertions.
+- **Acceptance:** No crash or misleading certainty; all checks and outputs are documented.
 - **Status:** NOT STARTED
 
 ## Phase 8 — Reproducibility, report, and viva package
 
 ### T8.1 Finalize reproducibility
-- Save requirements, seeds, configs, data manifest, split manifests, exact commands, test outcomes.
-- **Acceptance:** A fresh environment can reproduce the core experiment using documented local data.
+- Save requirements, seeds, configs, data manifest, split manifests, exact notebook execution order, clean-kernel run outcomes, and assertion results.
+- **Acceptance:** A fresh environment can reproduce the core experiment by running the numbered notebooks in order using documented local data, without any standalone project `.py` files.
 - **Status:** NOT STARTED
 
 ### T8.2 Create report-ready results
@@ -237,11 +237,15 @@ Student and/or Roman Urdu-fluent reviewer checks a disclosed sample of normaliza
 - **Acceptance:** Student has personally reviewed and can explain every major experiment.
 - **Status:** NOT STARTED
 
+## Notebook execution and validation standard
+
+Each notebook must have a short purpose/scope section, required input files, expected output files, fixed random seed where relevant, and a final validation/status section. Run it using Restart Kernel and Run All before marking it DONE. Keep outputs concise and never embed entire datasets in notebook outputs.
+
 ## Definition of phase completion
 
 A phase is complete only when:
 - all acceptance criteria are met;
-- tests/commands have been run and recorded;
+- notebook execution checks have been run and recorded;
 - files and outputs are listed;
 - decisions/limitations are documented;
 - any human gate is explicitly reviewed by the student.

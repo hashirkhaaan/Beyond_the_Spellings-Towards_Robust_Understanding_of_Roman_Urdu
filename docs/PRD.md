@@ -57,7 +57,7 @@ Create corrupted copies of test reviews using held-out variant forms. Evaluate r
 Report normalization exact-match accuracy and CER; sentiment accuracy, macro precision, macro recall, macro-F1, per-class F1, and confusion matrices. Report coverage/abstention rates for normalization.
 
 ### FR-09: Demo
-Provide a local Streamlit interface with text input, original/normalized comparison, token-level changes, sentiment output, and a clear uncertainty disclaimer.
+Provide an interactive local Jupyter notebook demonstration with text input, original/normalized comparison, token-level changes, sentiment output, and a clear uncertainty disclaimer.
 
 ### FR-10: Reproducibility
 Provide setup/run commands, seeds, package versions, dataset manifest, experiment configuration, saved metrics, and a README.
@@ -69,8 +69,8 @@ Provide setup/run commands, seeds, package versions, dataset manifest, experimen
 - No user input is stored or transmitted by the demo unless explicitly approved.
 - Deterministic results where practical via fixed seeds.
 - Raw datasets must remain untouched and excluded from version control.
-- Reusable logic must live in `src/`; notebooks are for exploration.
-- Unit tests must cover important data and normalization edge cases.
+- All project-owned Python implementation must live in numbered Jupyter notebooks; do not create standalone `.py` files or `src/`, `tests/`, or `app/` code directories.
+- Important data and normalization edge cases must be covered by validation/assertion cells inside the relevant notebooks. Each notebook must pass Restart Kernel and Run All.
 
 ## 6. MVP acceptance criteria
 
@@ -84,18 +84,18 @@ The MVP is accepted only when all are true:
 6. UCI raw and normalized sentiment experiments use identical review split indices.
 7. Controlled corruption uses variants withheld from normalizer training.
 8. Metrics and confusion matrices are saved to files, not only printed.
-9. Unit tests pass.
-10. Streamlit demo runs locally and calls the tested pipeline.
+9. Notebook validation/assertion cells pass, and each notebook runs from a clean kernel.
+10. Notebook-based interactive demo runs locally without a separate `.py` entry point.
 11. Data attribution and limitations are documented.
 12. No fabricated or unverified results appear in the report.
 
 ## 7. Prioritization
 
 ### Must have
-Data inspection, lexical pair construction, leakage-safe splits, baseline normalizers, one learned normalizer, raw/normalized sentiment comparison, controlled robustness test, metrics, README, tests.
+Data inspection, lexical pair construction, leakage-safe splits, baseline normalizers, one learned normalizer, raw/normalized sentiment comparison, controlled robustness test, metrics, README, notebook validation/assertion cells.
 
 ### Should have
-Streamlit demo, token-level explanations, confidence/abstention analysis, manual error audit.
+Notebook-based interactive demo, token-level explanations, confidence/abstention analysis, manual error audit.
 
 ### Could have
 BiLSTM/seq2seq normalizer, confidence calibration, bootstrap confidence intervals, additional sentiment model, optional comparison with a contextual transformer.

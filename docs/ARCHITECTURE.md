@@ -41,26 +41,23 @@ RUWV-NSR word variations                 UCI Roman Urdu sentiment reviews
       Held-out spelling corruption generator (test only)
 ```
 
-## 2. Suggested modules
+## 2. Notebook organization (locked constraint)
 
-The agent may adjust names but should preserve separation of responsibilities.
+All project-owned Python code must live in Jupyter notebook (`.ipynb`) code cells. Do not create standalone `.py` files, `src/`, `tests/`, `app.py`, or a Streamlit application. The numbered notebooks are the implementation source of truth:
 
-- `src/data_inspection.py`: inspect CSV/XLSX/Excel sheets and emit metadata.
-- `src/data_loading.py`: load the verified source files using explicit paths/config.
-- `src/lexicon.py`: build `(variant, canonical)` mappings, detect collisions, and export pair tables.
-- `src/splitting.py`: deterministic within-canonical variant split and stratified sentiment split.
-- `src/preprocessing.py`: safe tokenization/cleanup while preserving punctuation and code-mixing.
-- `src/normalizers/base.py`: shared normalizer interface and output schema.
-- `src/normalizers/dictionary.py`: exact lookup baseline.
-- `src/normalizers/edit_distance.py`: candidate matching with threshold/abstention.
-- `src/normalizers/char_knn.py`: character n-gram TF-IDF and cosine KNN/exemplar matching.
-- `src/sentiment.py`: vectorizer + classifier pipelines; raw and normalized modes.
-- `src/perturbation.py`: create deterministic test-only spelling-corrupted text.
-- `src/evaluation.py`: normalization and sentiment metrics, confusion matrices, coverage, and result exports.
-- `src/config.py` or YAML configuration: paths, seeds, split parameters, thresholds, and experiment settings.
-- `app/app.py`: Streamlit UI calling `src/` functions/artifacts.
+- `notebooks/00_environment_and_data_audit.ipynb`: environment checks, CSV/Excel inspection, schema and data-quality audit, manifest generation.
+- `notebooks/01_preprocessing_and_lexicon.ipynb`: safe text handling, lexical pair construction, duplicate and ambiguity analysis.
+- `notebooks/02_lexical_splits_and_baselines.ipynb`: deterministic split construction, dictionary baseline, edit-distance baseline, shared metrics.
+- `notebooks/03_character_tfidf_knn_normalizer.ipynb`: learned character n-gram TF-IDF + cosine KNN normalizer, validation tuning, final lexical evaluation.
+- `notebooks/04_sentiment_classification.ipynb`: raw and normalized word-TF-IDF sentiment classifiers with paired splits.
+- `notebooks/05_robustness_experiments.ipynb`: held-out spelling corruption and robustness matrix.
+- `notebooks/06_interactive_demo.ipynb`: local notebook-based input, normalization, token decisions, and sentiment demonstration (for example using `ipywidgets`).
 
-Avoid building a complicated framework. Small modules and explicit function contracts are preferred.
+Each notebook should define its own small, documented functions where needed and save outputs to explicit paths under `data/processed/`, `models/`, or `reports/`. Later notebooks should consume those saved artifacts rather than rely on hidden in-memory variables from a previous kernel. Avoid needless code duplication, but do not create Python modules to share code.
+
+Run each notebook top-to-bottom from a clean kernel using **Restart Kernel and Run All**. Put test-like checks and assertions in notebook cells and record their results. Do not rely on a user manually executing cells in a special order.
+
+Supporting non-code files are allowed: `requirements.txt`, Markdown documentation, CSV/JSON manifests and results, plots, and saved model artifacts.
 
 ## 3. Normalizer interface
 
