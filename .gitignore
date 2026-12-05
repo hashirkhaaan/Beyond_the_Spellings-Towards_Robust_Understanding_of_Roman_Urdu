@@ -1,0 +1,74 @@
+# ------------------------------
+# Python
+# ------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
+
+# ------------------------------
+# Jupyter
+# ------------------------------
+.ipynb_checkpoints/
+
+# ------------------------------
+# Local datasets and generated artifacts
+# ------------------------------
+# Never commit downloaded source datasets or derived data by default.
+data/raw/*
+!data/raw/.gitkeep
+
+data/processed/*
+!data/processed/.gitkeep
+
+# Trained model binaries and local checkpoints
+models/*
+!models/.gitkeep
+*.joblib
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.onnx
+
+# Machine-generated experiment outputs; commit selected/curated outputs only.
+reports/results/*
+!reports/results/.gitkeep
+
+# Keep curated figures version-controlled unless they are explicitly temporary.
+# Put temporary/generated bulk plots in reports/results/ or add a specific ignore rule.
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# ------------------------------
+# Editors / IDEs
+# ------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ------------------------------
+# OS
+# ------------------------------
+Desktop.ini

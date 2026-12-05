@@ -1,28 +1,59 @@
 # Beyond the Spellings
 ## Towards Robust Understanding of Roman Urdu
 
-**Project type:** Semester ML/NLP project  
-**Primary question:** Can a Roman Urdu spelling normalizer improve sentiment classification, especially when the input contains spelling variants that were not seen while training the normalizer?
+**Project type:** Semester Machine Learning / NLP project  
+**Status:** Planning and implementation in progress  
+**Primary research question:** Does Roman Urdu spelling normalization improve downstream sentiment classification, particularly when reviews contain spelling variants that were not seen during normalizer training?
 
-This repository is a project-planning and agent-handoff pack. It is intentionally not a completed implementation. The coding agent should implement the project in small, reviewable phases and keep this documentation updated.
+> This repository is a research project, not just a text-conversion app. Every reported result must come from a reproducible experiment. Do not invent scores, dataset properties, manual annotations, or conclusions.
 
-## Start here
+## 1. Project overview
 
-1. Read [`AGENTS.md`](AGENTS.md) completely.
-2. Read [`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md), [`docs/PRD.md`](docs/PRD.md), and [`docs/DECISIONS.md`](docs/DECISIONS.md).
-3. Follow [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) in order. Do not skip the dataset inspection gate.
-4. Use [`docs/EXPERIMENT_PROTOCOL.md`](docs/EXPERIMENT_PROTOCOL.md) for leakage-safe experiments.
-5. Use [`docs/HUMAN_TASKS.md`](docs/HUMAN_TASKS.md) to see what the student must personally do and approve.
+Roman Urdu has no universally enforced spelling standard. The same intended word can appear in several forms, such as `bohat`, `bohot`, and `bht`. This project investigates whether a lightweight, CPU-friendly normalizer can map spelling variants to canonical forms and whether that normalization helps a sentiment classifier generalize to spelling variation.
 
-## Repository layout
+### Main objectives
+
+1. Inspect and document the actual structure of two public Roman Urdu datasets.
+2. Build transparent normalization baselines.
+3. Build and evaluate a character-based ML normalizer.
+4. Compare sentiment classification on raw and normalized text using identical data splits.
+5. Evaluate robustness under held-out and controlled spelling variations.
+6. Deliver a small Streamlit demonstration backed by the tested project code.
+
+### Scope boundaries
+
+The MVP is **not** a translator, Urdu-script transliterator, grammar corrector, semantic paraphraser, or general-purpose language model. Unknown words, English code-mixed tokens, names, numbers, URLs, hashtags, emoji, punctuation, and negation must be preserved unless a tested and documented rule says otherwise.
+
+## 2. Research contribution
+
+Roman Urdu normalization has been studied before. The project must not claim to invent the task. Its intended contribution is a careful, reproducible evaluation of:
+
+- generalization to spelling variants withheld from normalizer training while retaining other variants of the same canonical target in training; and
+- the effect of normalization on downstream sentiment classification, including controlled spelling-corruption tests.
+
+Keep natural-data results separate from synthetic-corruption results. Report limitations and negative results as well as improvements.
+
+## 3. Dataset sources
+
+The project plans to inspect these sources:
+
+- **RUWV-NSR, Mendeley Data, Version 5:** <https://data.mendeley.com/datasets/v5jfhsvtmd/5>
+- **UCI Roman Urdu Data Set:** <https://archive.ics.uci.edu/dataset/458/roman+urdu+data+set>
+
+Read [`docs/DATA_CARD.md`](docs/DATA_CARD.md) before using either dataset. Dataset descriptions are not a substitute for inspecting the downloaded files. Confirm actual filenames, sheets, columns, labels, nulls, duplicates, and row counts.
+
+Keep original downloads unchanged in `data/raw/`. Do not commit source datasets or derived datasets to Git by default. Record source URL, retrieval date, version, license, filename, SHA-256 checksum, and observed schema in a data manifest. Follow the applicable attribution terms in the final report.
+
+## 4. Repository structure
 
 ```text
 .
-├── AGENTS.md
-├── README.md
+├── AGENTS.md                    # Mandatory instructions for coding agents
+├── README.md                    # Project overview and setup
+├── START_HERE_AGENT_PROMPT.md   # Initial prompt for the coding agent
 ├── docs/
-│   ├── PRD.md
 │   ├── PROJECT_CONTEXT.md
+│   ├── PRD.md
 │   ├── ARCHITECTURE.md
 │   ├── DECISIONS.md
 │   ├── IMPLEMENTATION_PLAN.md
@@ -32,33 +63,128 @@ This repository is a project-planning and agent-handoff pack. It is intentionall
 │   ├── RESEARCH_NOTES.md
 │   └── CHANGELOG.md
 ├── data/
-│   ├── raw/          # downloaded originals; never modify or commit
-│   └── processed/    # reproducible derived datasets; normally git-ignored
-├── notebooks/        # exploratory work only; production logic belongs in src/
-├── src/              # reusable implementation
-├── tests/            # unit/integration tests
-├── models/           # generated model artifacts; normally git-ignored
+│   ├── raw/                     # Local original downloads; never edit/commit
+│   └── processed/               # Reproducibly generated data; normally ignored
+├── notebooks/                   # EDA and exploratory analysis
+├── src/                         # Reusable project code
+├── tests/                       # Unit and integration tests
+├── models/                      # Locally generated model artifacts
 ├── reports/
-│   ├── figures/
-│   └── results/
-└── app/              # Streamlit demo
+│   ├── figures/                 # Curated report figures may be committed
+│   └── results/                 # Machine-generated experiment outputs
+└── app/                         # Streamlit demo
 ```
 
-## Dataset sources
+Markdown documentation is intentional and should normally be committed. Do **not** add a blanket `*.md` rule to `.gitignore`.
 
-- RUWV-NSR, Mendeley Data, Version 5: <https://data.mendeley.com/datasets/v5jfhsvtmd/5>
-- UCI Roman Urdu Data Set: <https://archive.ics.uci.edu/dataset/458/roman+urdu+data+set>
+## 5. Setup
 
-Read `docs/DATA_CARD.md` before using either source. The agent must inspect the downloaded files and must not assume filenames, sheet names, column names, or row order.
+### Prerequisites
 
-## Important project rule
+- Python 3.10 or newer (confirm the installed version before choosing dependencies).
+- Git.
+- A virtual environment.
+- No GPU, paid API, or cloud account is required for the MVP.
 
-The core contribution is an empirical evaluation of **unseen spelling-variant generalization** and **downstream sentiment robustness**. Do not claim that Roman Urdu normalization itself is a new idea. Do not invent model scores, manual labels, downloaded files, or experiment outcomes.
+### Windows PowerShell
 
-## How to run
+```powershell
+# From the repository root
+py --version
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+```
 
-The exact commands will be added by the coding agent after inspecting the environment and implementation. Until then, use the phase-specific commands in `docs/IMPLEMENTATION_PLAN.md`. Keep a clean Python environment and record package versions.
+If PowerShell blocks activation, use Command Prompt:
 
-## Attribution
+```bat
+.venv\Scripts\activate.bat
+```
 
-The project must cite both datasets in the report and application where appropriate, following their CC BY 4.0 terms. Full source details are in `docs/DATA_CARD.md` and `docs/RESEARCH_NOTES.md`.
+### Install dependencies
+
+The implementation agent must create and maintain `requirements.txt` (or `pyproject.toml`) after checking compatibility. Once it exists:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+Do not install speculative or unused packages. Keep the dependency list minimal and record the Python/package versions used for final experiments.
+
+## 6. Data placement
+
+After downloading the datasets, place the original files under `data/raw/`. Keep their original filenames. Do not rename, edit, or overwrite source files unless a separate copy is made and the change is documented.
+
+The agent must inspect the actual files and produce a data manifest before writing assumptions about their schemas into code. The manifest should contain source, retrieval date, version, license, filename, checksum, observed shape, sheet/column names, dtypes, missing-value counts, duplicate counts, and label values where applicable.
+
+## 7. Implementation workflow
+
+Follow [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) in order. Work in small tasks and stop at human approval gates.
+
+1. Repository and environment audit.
+2. Dataset audit and data manifest.
+3. EDA and preprocessing.
+4. Dictionary and edit-distance baselines.
+5. Character-based ML normalizer.
+6. Raw and normalized sentiment classifiers.
+7. Held-out spelling and corruption robustness experiments.
+8. Streamlit demo, tests, and final documentation.
+
+The coding agent must explain each completed task: what changed, why, where it changed, commands run, test results, limitations, and what the student should do next. See `AGENTS.md`.
+
+## 8. Reproducibility and research integrity
+
+- Use fixed, documented random seeds.
+- Keep train/validation/test splits leakage-safe.
+- Fit vectorizers on training data only.
+- Use identical sentiment split indices for raw and normalized comparisons.
+- Do not tune thresholds or hyperparameters against the final test set.
+- Preserve ambiguous mappings for review or exclude/report them explicitly; do not silently choose a target.
+- Record configurations, dataset hashes, code commit, and metrics for each experiment.
+- Never fabricate metrics or claim that a model improved without measured evidence.
+
+See [`docs/EXPERIMENT_PROTOCOL.md`](docs/EXPERIMENT_PROTOCOL.md) for the full protocol.
+
+## 9. Running the project
+
+Exact commands for data inspection, preprocessing, training, evaluation, tests, and Streamlit will be added by the implementation agent after those entry points exist and have been tested. Do not assume a command works until it has been run successfully and documented.
+
+## 10. Git guidance
+
+Commit source code, tests, documentation, configuration, and curated report assets. Do not commit virtual environments, secrets, raw datasets, processed data, caches, or locally generated model binaries by default.
+
+Suggested initial commit after reviewing the starter pack:
+
+```bash
+git status
+git add README.md .gitignore AGENTS.md START_HERE_AGENT_PROMPT.md docs/
+git commit -m "docs: add project plan and agent instructions"
+```
+
+Then commit implementation in small, meaningful units, for example:
+
+```bash
+git add src/ tests/ requirements.txt
+git commit -m "feat: add dataset inspection and preprocessing"
+```
+
+Only stage paths you have reviewed. Before every commit, inspect `git status` and `git diff --staged`.
+
+## 11. Key documentation
+
+- [`AGENTS.md`](AGENTS.md): rules and boundaries for coding agents.
+- [`docs/PRD.md`](docs/PRD.md): product requirements and acceptance criteria.
+- [`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md): problem, goals, and context.
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): intended software/ML structure.
+- [`docs/DECISIONS.md`](docs/DECISIONS.md): recorded technical and research decisions.
+- [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md): ordered implementation tasks.
+- [`docs/EXPERIMENT_PROTOCOL.md`](docs/EXPERIMENT_PROTOCOL.md): splits, metrics, and leakage controls.
+- [`docs/DATA_CARD.md`](docs/DATA_CARD.md): dataset provenance, license, and known caveats.
+- [`docs/HUMAN_TASKS.md`](docs/HUMAN_TASKS.md): work and approvals that belong to the student.
+- [`docs/RESEARCH_NOTES.md`](docs/RESEARCH_NOTES.md): prior work and research positioning.
+- [`docs/CHANGELOG.md`](docs/CHANGELOG.md): meaningful project changes.
+
+## 12. Current status
+
+This repository starts as a documented project scaffold. Dataset inspection and implementation results are **not complete** until the files have been downloaded, inspected, and the corresponding tasks have passed their acceptance criteria.
