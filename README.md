@@ -103,15 +103,12 @@ If PowerShell blocks activation, use Command Prompt:
 
 ### Install dependencies and launch Jupyter
 
-The implementation agent must create and maintain `requirements.txt` after checking compatibility. Once it exists:
-
 ```powershell
 python -m pip install -r requirements.txt
-python -m pip install jupyterlab
 jupyter lab
 ```
 
-Do not install speculative or unused packages. Keep the dependency list minimal and record the Python/package versions used for final experiments.
+The bounded dependency list includes JupyterLab, its kernel package, and the notebook widget dependency used by the planned demo. Do not install speculative or unused packages. Record the Python/package versions used for final experiments.
 
 ## 6. Data placement
 

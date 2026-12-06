@@ -1,0 +1,569 @@
+{
+  "manifest_schema_version": 1,
+  "inspection_scope": "Phase 1 dataset/environment audit only; no data cleaning, normalization, splitting, training, or research performance evaluation.",
+  "human_review": {
+    "gate": "H1",
+    "status": "conditionally approved",
+    "review_date": "2026-12-06",
+    "notes": [
+      "Student accepted the local RUWV-NSR and UCI files as intended research-data candidates and confirmed the observed field interpretations.",
+      "RUWV-NSR local-file provenance is not independently verified without a retained download receipt or direct comparison with the official Version 5 archive.",
+      "The local RUWV lexical CSV has 5,219 rows, compared with 5,244 unique words in the published description; the discrepancy remains unresolved.",
+      "The local UCI CSV has three fields, while UCI metadata describes two string values per record and no missing values. Field 2 is identified as the legacy unknown field from the cited study and is preserved unchanged in this audit."
+    ]
+  },
+  "environment": {
+    "python_executable": "C:\\Users\\ABID COMPUTERS\\OneDrive\\Desktop\\6th Sem\\ML\\Beyond_the_Spellings_Towards_Robust_Understanding_of_Roman_Urdu\\.venv\\Scripts\\python.exe",
+    "python_version": "3.13.7",
+    "packages": {
+      "numpy": {
+        "distribution_version": "2.5.5",
+        "import_version": "2.5.5"
+      },
+      "pandas": {
+        "distribution_version": "3.1.2",
+        "import_version": "3.1.2"
+      },
+      "scikit-learn": {
+        "distribution_version": "1.9.1",
+        "import_version": "1.9.1"
+      },
+      "matplotlib": {
+        "distribution_version": "3.11.2",
+        "import_version": "3.11.2"
+      },
+      "openpyxl": {
+        "distribution_version": "3.1.5",
+        "import_version": "3.1.5"
+      },
+      "ipywidgets": {
+        "distribution_version": "8.1.9",
+        "import_version": "8.1.9"
+      }
+    },
+    "jupyterlab_version": "4.6.7",
+    "ipykernel_version": "7.4.0"
+  },
+  "datasets": [
+    {
+      "dataset_name": "Roman Urdu Word Variations and Normalized Sentiment Review Dataset (RUWV-NSR)",
+      "official_source_url": "https://data.mendeley.com/datasets/v5jfhsvtmd/5",
+      "source_version_or_release": "Version 5 (official page; published 2024-10-07)",
+      "source_version_evidence": "Official Mendeley Version 5 record identifies DOI 10.17632/v5jfhsvtmd.5 and describes 5,244 unique words, 19,527 spelling forms, and 28,090 normalized sentiment reviews. The student also identifies the associated 2024 article, 'A dataset of Roman Urdu text with spelling variations for sentence level sentiment analysis,' as confirming the seven-column lexical schema. These source descriptions do not independently establish the identity of the local files.",
+      "license_as_stated_by_source": "CC BY 4.0",
+      "license_verification_note": "The student confirmed that the official Mendeley Version 5 record states CC BY 4.0 during H1 review on 2026-12-06. This source-license confirmation does not verify local-file provenance.",
+      "retrieval_date": null,
+      "retrieval_date_note": "No retrieval receipt/date was available; not inferred from filesystem metadata.",
+      "local_identity_status": "Student accepted these files as intended RUWV-NSR candidates during H1 review on 2026-12-06; exact local provenance remains unverified without a retained receipt or direct source-archive comparison.",
+      "official_page_description": "The official page describes a word-variation Excel resource with five variation columns and a common spelling, reporting 5,244 unique words and 19,527 spelling forms, plus a separate spelling-normalized review resource described as containing 28,090 reviews.",
+      "student_confirmed_field_interpretations": [
+        "Common is the canonical/common Roman Urdu spelling.",
+        "var-1 through var-5 are spelling variants associated with the canonical spelling.",
+        "English Translated is an English gloss, not another Roman Urdu variant.",
+        "ROMAN URDU REVIEWS, TRANSLATED IN ENGLISH , and SENTIMENT are review text, translation, and sentiment respectively; the review resource is already spelling-normalized."
+      ],
+      "student_review_notes": [
+        "The local lexical CSV has 5,219 rows, 25 fewer than the 5,244 unique words described by the official resource. Do not fabricate or silently add entries; resolve only by comparing the source archive.",
+        "The local review file has 28,090 rows. Per student review, the five sentiment-category counts match the published distribution after accounting for capitalization and the single Neative typo; original label strings and values remain unchanged."
+      ],
+      "local_files": [
+        {
+          "relative_path": "data/raw/ruvw_nar/Roman Urdu reviews Dataset with English translation.csv",
+          "filename": "Roman Urdu reviews Dataset with English translation.csv",
+          "extension": ".csv",
+          "size_bytes": 4634827,
+          "sha256": "253895a9518e262dba87d1221d401842cd72315b1d119365dd3882c248d493d8",
+          "inspectable_data_file": true,
+          "actual_inspection": [
+            {
+              "relative_path": "data/raw/ruvw_nar/Roman Urdu reviews Dataset with English translation.csv",
+              "sheet_name": null,
+              "shape": [
+                28090,
+                3
+              ],
+              "columns": [
+                "ROMAN URDU REVIEWS",
+                "TRANSLATED IN ENGLISH ",
+                "SENTIMENT"
+              ],
+              "dtypes": {
+                "ROMAN URDU REVIEWS": "str",
+                "TRANSLATED IN ENGLISH ": "str",
+                "SENTIMENT": "str"
+              },
+              "null_counts": {
+                "ROMAN URDU REVIEWS": 0,
+                "TRANSLATED IN ENGLISH ": 0,
+                "SENTIMENT": 0
+              },
+              "null_percentages": {
+                "ROMAN URDU REVIEWS": 0.0,
+                "TRANSLATED IN ENGLISH ": 0.0,
+                "SENTIMENT": 0.0
+              },
+              "duplicate_row_count": 1268,
+              "sample_rows_safe_and_clipped": [
+                {
+                  "ROMAN URDU REVIEWS": " allah nahi usko bachana tha to us road sy hi kyun nechai phank tha ",
+                  "TRANSLATED IN ENGLISH ": "If Allah wanted to save him, why did he throw himself off that road?",
+                  "SENTIMENT": "negative"
+                },
+                {
+                  "ROMAN URDU REVIEWS": " apnay bhai ki madad karo qatil ",
+                  "TRANSLATED IN ENGLISH ": "Help your brother, my friend.",
+                  "SENTIMENT": "Positive"
+                },
+                {
+                  "ROMAN URDU REVIEWS": " bohot ghandi choice hai teri qatil ",
+                  "TRANSLATED IN ENGLISH ": "Your taste is really disgusting, murderer.",
+                  "SENTIMENT": "very negative"
+                }
+              ],
+              "sparse_column_nonnull_samples": {},
+              "read_metadata": {
+                "encoding": "latin-1",
+                "encoding_method": "first successful strict decode from documented candidate list",
+                "delimiter": ",",
+                "delimiter_method": "csv.Sniffer",
+                "header_row": 0,
+                "header_detection_method": "header inferred from recognizable first-row field-name markers",
+                "header_marker_evidence": [
+                  {
+                    "column_position": 1,
+                    "matched_header_markers": [
+                      "english",
+                      "translated"
+                    ]
+                  },
+                  {
+                    "column_position": 2,
+                    "matched_header_markers": [
+                      "sentiment"
+                    ]
+                  }
+                ],
+                "repeated_first_row_data_value_evidence": [],
+                "csv_record_width_counts": {
+                  "3": 28091
+                },
+                "blank_csv_record_count": 0,
+                "modal_record_width": 3,
+                "irregular_record_width_count": 0,
+                "parse_warnings": [
+                  "csv.Sniffer suggested no header; recognizable first-row field-name markers treated as a header"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "relative_path": "data/raw/ruvw_nar/Roman Urdu words and English Translation with spelling variation.csv",
+          "filename": "Roman Urdu words and English Translation with spelling variation.csv",
+          "extension": ".csv",
+          "size_bytes": 210192,
+          "sha256": "662a6a073401b59591a5f28ac0e8bade26c64e4d38271ed45af92fb1669fcf3e",
+          "inspectable_data_file": true,
+          "actual_inspection": [
+            {
+              "relative_path": "data/raw/ruvw_nar/Roman Urdu words and English Translation with spelling variation.csv",
+              "sheet_name": null,
+              "shape": [
+                5219,
+                7
+              ],
+              "columns": [
+                "var-1",
+                "var-2",
+                "var-3",
+                "var-4",
+                "var-5",
+                "Common",
+                "English Translated"
+              ],
+              "dtypes": {
+                "var-1": "str",
+                "var-2": "str",
+                "var-3": "str",
+                "var-4": "str",
+                "var-5": "str",
+                "Common": "str",
+                "English Translated": "str"
+              },
+              "null_counts": {
+                "var-1": 0,
+                "var-2": 376,
+                "var-3": 1965,
+                "var-4": 3405,
+                "var-5": 4275,
+                "Common": 1,
+                "English Translated": 1
+              },
+              "null_percentages": {
+                "var-1": 0.0,
+                "var-2": 7.2044,
+                "var-3": 37.6509,
+                "var-4": 65.2424,
+                "var-5": 81.9122,
+                "Common": 0.0192,
+                "English Translated": 0.0192
+              },
+              "duplicate_row_count": 0,
+              "sample_rows_safe_and_clipped": [
+                {
+                  "var-1": "kahna",
+                  "var-2": "kahina",
+                  "var-3": "kehna",
+                  "var-4": "kehina",
+                  "var-5": "khna",
+                  "Common": "kahna",
+                  "English Translated": "say"
+                },
+                {
+                  "var-1": "sojh",
+                  "var-2": "sujh",
+                  "var-3": null,
+                  "var-4": null,
+                  "var-5": null,
+                  "Common": "sujh",
+                  "English Translated": "understand"
+                },
+                {
+                  "var-1": "bharta",
+                  "var-2": "bhrta",
+                  "var-3": null,
+                  "var-4": null,
+                  "var-5": null,
+                  "Common": "bharta",
+                  "English Translated": "fills"
+                }
+              ],
+              "sparse_column_nonnull_samples": {},
+              "read_metadata": {
+                "encoding": "utf-8-sig",
+                "encoding_method": "first successful strict decode from documented candidate list",
+                "delimiter": ",",
+                "delimiter_method": "csv.Sniffer",
+                "header_row": 0,
+                "header_detection_method": "header inferred from recognizable first-row field-name markers",
+                "header_marker_evidence": [
+                  {
+                    "column_position": 0,
+                    "matched_header_markers": [
+                      "var"
+                    ]
+                  },
+                  {
+                    "column_position": 1,
+                    "matched_header_markers": [
+                      "var"
+                    ]
+                  },
+                  {
+                    "column_position": 2,
+                    "matched_header_markers": [
+                      "var"
+                    ]
+                  },
+                  {
+                    "column_position": 3,
+                    "matched_header_markers": [
+                      "var"
+                    ]
+                  },
+                  {
+                    "column_position": 4,
+                    "matched_header_markers": [
+                      "var"
+                    ]
+                  },
+                  {
+                    "column_position": 5,
+                    "matched_header_markers": [
+                      "common"
+                    ]
+                  },
+                  {
+                    "column_position": 6,
+                    "matched_header_markers": [
+                      "english",
+                      "translated"
+                    ]
+                  }
+                ],
+                "repeated_first_row_data_value_evidence": [],
+                "csv_record_width_counts": {
+                  "7": 5220
+                },
+                "blank_csv_record_count": 0,
+                "modal_record_width": 7,
+                "irregular_record_width_count": 0,
+                "parse_warnings": [
+                  "csv.Sniffer suggested no header; recognizable first-row field-name markers treated as a header"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_name": "Roman Urdu Data Set",
+      "official_source_url": "https://archive.ics.uci.edu/dataset/458/roman+urdu+data+set",
+      "source_version_or_release": "UCI dataset ID 458; citation year 2017; UCI page donated date 2018-08-28",
+      "source_version_evidence": "Official UCI page lists Roman Urdu DataSet.csv, DOI 10.24432/C58325, and Zareen Sharf (2017). Student accepted the local file as the intended dataset candidate during H1 review on 2026-12-06.",
+      "license_as_stated_by_source": "CC BY 4.0",
+      "license_verification_note": "The official UCI page states Creative Commons Attribution 4.0 International.",
+      "retrieval_date": null,
+      "retrieval_date_note": "No retrieval receipt/date was available; not inferred from filesystem metadata.",
+      "local_identity_status": "Student accepted the local file as the intended UCI dataset candidate during H1 review on 2026-12-06.",
+      "official_page_description": "The official UCI metadata describes two string values per record and no missing values; these published descriptions are not local observations.",
+      "student_review_notes": [
+        "Field 0 is review/comment text and field 1 is sentiment. Field 2 is interpreted as the legacy unknown field based on the cited literature; this is positional interpretation because the local CSV has no header. Preserve field 2 unchanged in this audit.",
+        "The publisher-hosted Aziz et al. (2020) PDF confirms on page 173 that the original dataset had tweet, sentiment, and unknown columns, and on page 174 that the authors removed unknown during preprocessing.",
+        "Bibliography: Sameen Aziz, Saleem Ullah, Faheem Mushtaq, Bushra Mughal, and Sabih Zahra (2020), 'Roman Urdu sentiment analysis using Machine Learning with best parameters and comparative study of Machine Learning algorithms,' Pakistan Journal of Engineering and Technology, Volume SI, Number 01, pages 172-177, DOI 10.51846/vol3iss2pp172-177.",
+        "The journal landing page displays Volume 3, Issue 2, while the PDF header displays Volume SI, Number 01. The discrepancy is recorded without reconciliation; use the PDF publication details in the bibliography.",
+        "This Aziz et al. paper is distinct from Irfan Qutab, Khawar Iqbal Malik, and Hira Arooj (2020), 'Sentiment Analysis for Roman Urdu Text over Social Media, a Comparative Study' (arXiv:2010.16408).",
+        "The observed three-field local file, one missing value in field 0, and 20,222 nulls in field 2 differ from UCI's two-value/no-missing metadata. The literature identifies the original field role, but the meaning of the seven dash-only local values remains unknown. No field was removed or altered."
+      ],
+      "local_files": [
+        {
+          "relative_path": "data/raw/uci/Roman Urdu DataSet.csv",
+          "filename": "Roman Urdu DataSet.csv",
+          "extension": ".csv",
+          "size_bytes": 1628349,
+          "sha256": "d9b54d3685b6ef691cb4a2cc0783fc189dcfa0560cca9afec1099b015c798c7c",
+          "inspectable_data_file": true,
+          "actual_inspection": [
+            {
+              "relative_path": "data/raw/uci/Roman Urdu DataSet.csv",
+              "sheet_name": null,
+              "shape": [
+                20229,
+                3
+              ],
+              "columns": [
+                "0",
+                "1",
+                "2"
+              ],
+              "dtypes": {
+                "0": "str",
+                "1": "str",
+                "2": "str"
+              },
+              "null_counts": {
+                "0": 1,
+                "1": 0,
+                "2": 20222
+              },
+              "null_percentages": {
+                "0": 0.0049,
+                "1": 0.0,
+                "2": 99.9654
+              },
+              "duplicate_row_count": 543,
+              "sample_rows_safe_and_clipped": [
+                {
+                  "0": "Sai kha ya her kisi kay bus ki bat nhi hai lakin main ki hal kal bi Aj aur aj bi sirf Aus say bus",
+                  "1": "Positive",
+                  "2": null
+                },
+                {
+                  "0": "sahi bt h",
+                  "1": "Positive",
+                  "2": null
+                },
+                {
+                  "0": "Kya bt hai,",
+                  "1": "Positive",
+                  "2": null
+                }
+              ],
+              "sparse_column_nonnull_samples": {
+                "2": {
+                  "non_null_count": 7,
+                  "safe_samples": [
+                    "----------------",
+                    "----------",
+                    "-------"
+                  ]
+                }
+              },
+              "read_metadata": {
+                "encoding": "utf-8-sig",
+                "encoding_method": "first successful strict decode from documented candidate list",
+                "delimiter": ",",
+                "delimiter_method": "csv.Sniffer",
+                "header_row": null,
+                "header_detection_method": "headerless inferred: first nonblank row has a value repeated in the same position in following records",
+                "header_marker_evidence": [],
+                "repeated_first_row_data_value_evidence": [
+                  {
+                    "column_position": 1,
+                    "repeated_value": "Positive",
+                    "repetitions_in_following_sample": 200
+                  }
+                ],
+                "csv_record_width_counts": {
+                  "3": 20229
+                },
+                "blank_csv_record_count": 0,
+                "modal_record_width": 3,
+                "irregular_record_width_count": 0,
+                "parse_warnings": [
+                  "csv.Sniffer suggested a header, overridden by repeated first-row data-value evidence"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "all_raw_file_inventory": [
+    {
+      "relative_path": "data/raw/.gitkeep",
+      "filename": ".gitkeep",
+      "extension": "",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "inspectable_data_file": false
+    },
+    {
+      "relative_path": "data/raw/ruvw_nar/Roman Urdu reviews Dataset with English translation.csv",
+      "filename": "Roman Urdu reviews Dataset with English translation.csv",
+      "extension": ".csv",
+      "size_bytes": 4634827,
+      "sha256": "253895a9518e262dba87d1221d401842cd72315b1d119365dd3882c248d493d8",
+      "inspectable_data_file": true
+    },
+    {
+      "relative_path": "data/raw/ruvw_nar/Roman Urdu words and English Translation with spelling variation.csv",
+      "filename": "Roman Urdu words and English Translation with spelling variation.csv",
+      "extension": ".csv",
+      "size_bytes": 210192,
+      "sha256": "662a6a073401b59591a5f28ac0e8bade26c64e4d38271ed45af92fb1669fcf3e",
+      "inspectable_data_file": true
+    },
+    {
+      "relative_path": "data/raw/uci/Roman Urdu DataSet.csv",
+      "filename": "Roman Urdu DataSet.csv",
+      "extension": ".csv",
+      "size_bytes": 1628349,
+      "sha256": "d9b54d3685b6ef691cb4a2cc0783fc189dcfa0560cca9afec1099b015c798c7c",
+      "inspectable_data_file": true
+    }
+  ],
+  "unassociated_inspection_records": [],
+  "candidate_fields": {
+    "text": [
+      {
+        "file": "data/raw/ruvw_nar/Roman Urdu reviews Dataset with English translation.csv",
+        "sheet": null,
+        "candidates": [
+          {
+            "column": "ROMAN URDU REVIEWS",
+            "median_nonnull_character_length": 51.0,
+            "unique_value_ratio": 0.8351,
+            "evidence": "observed text-like header"
+          },
+          {
+            "column": "TRANSLATED IN ENGLISH ",
+            "median_nonnull_character_length": 53.0,
+            "unique_value_ratio": 0.9361,
+            "evidence": "observed text-like header"
+          }
+        ],
+        "status": "inspection candidates only; confirm before use"
+      },
+      {
+        "file": "data/raw/ruvw_nar/Roman Urdu words and English Translation with spelling variation.csv",
+        "sheet": null,
+        "candidates": [
+          {
+            "column": "English Translated",
+            "median_nonnull_character_length": 7.0,
+            "unique_value_ratio": 0.7035,
+            "evidence": "observed text-like header"
+          }
+        ],
+        "status": "inspection candidates only; confirm before use"
+      },
+      {
+        "file": "data/raw/uci/Roman Urdu DataSet.csv",
+        "sheet": null,
+        "candidates": [
+          {
+            "column": "0",
+            "median_nonnull_character_length": 47.0,
+            "unique_value_ratio": 0.9721,
+            "evidence": "observed long, high-cardinality values"
+          }
+        ],
+        "status": "inspection candidates only; confirm before use"
+      }
+    ],
+    "lexical": [
+      {
+        "file": "data/raw/ruvw_nar/Roman Urdu words and English Translation with spelling variation.csv",
+        "sheet": null,
+        "observed_columns": [
+          "var-1",
+          "var-2",
+          "var-3",
+          "var-4",
+          "var-5",
+          "Common",
+          "English Translated"
+        ],
+        "canonical_word_field_candidates": [
+          "Common"
+        ],
+        "spelling_variant_field_candidates": [
+          "var-1",
+          "var-2",
+          "var-3",
+          "var-4",
+          "var-5"
+        ],
+        "status": "schema/name-based candidates only; student confirmation required"
+      }
+    ],
+    "sentiment_labels": [
+      {
+        "file": "data/raw/ruvw_nar/Roman Urdu reviews Dataset with English translation.csv",
+        "sheet": null,
+        "column": "SENTIMENT",
+        "observed_value_counts": {
+          "neutral": 6445,
+          "very positive": 5008,
+          "Positive": 4548,
+          "very negative": 4313,
+          "Negative": 3975,
+          "negative": 2060,
+          "positive": 1740,
+          "Neative": 1
+        },
+        "status": "candidate based on observed column name/value set; confirm before use"
+      },
+      {
+        "file": "data/raw/uci/Roman Urdu DataSet.csv",
+        "sheet": null,
+        "column": "1",
+        "observed_value_counts": {
+          "Neutral": 8929,
+          "Positive": 6013,
+          "Negative": 5286,
+          "Neative": 1
+        },
+        "status": "candidate based on observed column name/value set; confirm before use"
+      }
+    ]
+  },
+  "inspection_notes": [
+    "H1 conditionally approves the dataset candidates and field interpretations; the RUWV local-file provenance and the source of the lexical row-count discrepancy remain unresolved.",
+    "Reported counts and schemas are local observations from this run; source-page descriptions are kept separate.",
+    "Safe samples are redacted and clipped; full review text is not copied into the manifest."
+  ]
+}

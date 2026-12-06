@@ -74,7 +74,7 @@ The agent should add date, reviewed artifact, decision, and student notes below 
 
 | Gate | What you reviewed | Status | Date/notes |
 |---|---|---|---|
-| H1 | Dataset identity and observed schema | Pending | |
+| H1 | Dataset identity and observed schema | Conditionally approved | 2026-12-06 — Student accepted the local RUWV-NSR and UCI files as intended candidates and confirmed the field interpretations. RUWV exact local provenance/completeness and the 5,219-vs-5,244 lexical count remain unresolved. UCI field 2 is identified as the legacy `unknown` field based on Aziz et al. (2020), distinct from arXiv:2010.16408, and remains preserved unchanged. See `reports/results/phase_1_data_audit.md`. |
 | H2 | Lexical pairs and conflicts | Pending | |
 | H3 | Sample normalization outputs | Pending | |
 | H4 | Final research claims and report | Pending | |

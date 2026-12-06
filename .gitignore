@@ -49,6 +49,10 @@ models/*
 # Machine-generated experiment outputs; commit selected/curated outputs only.
 reports/results/*
 !reports/results/.gitkeep
+# Human-maintained audit reports are project documentation.
+!reports/results/agent_startup_audit.md
+!reports/results/environment.md
+!reports/results/phase_1_data_audit.md
 
 # Keep curated figures version-controlled unless they are explicitly temporary.
 # Put temporary/generated bulk plots in reports/results/ or add a specific ignore rule.

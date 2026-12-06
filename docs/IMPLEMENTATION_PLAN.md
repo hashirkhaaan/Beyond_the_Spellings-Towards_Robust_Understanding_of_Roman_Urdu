@@ -12,43 +12,64 @@ This is the agent's execution backlog. Work in order. Keep statuses current and 
 - Do not code yet.
 - **Deliverable:** `reports/results/agent_startup_audit.md`
 - **Acceptance:** The summary correctly states dataset roles, research question, no-leakage split, and student approval boundaries.
-- **Status:** NOT STARTED
+- **Evidence:** `reports/results/agent_startup_audit.md` summarizes the specified question/contribution, documented dataset roles (without asserting local-file inspection), methods, leakage controls, notebook-only and CPU-first constraints, approval gates, prerequisites, risks and unresolved file-verification questions.
+- **Status:** DONE
 
 ### T0.2 Inspect local runtime
 - Check OS, Python version, available RAM/CPU if practical, Git status, existing files.
 - Do not install large packages until needed.
 - **Deliverable:** environment section in `reports/results/environment.md` and dependency file.
 - **Acceptance:** Python/runtime requirements and exact setup commands documented.
-- **Status:** NOT STARTED
+- **Evidence:** `reports/results/environment.md` records observed Windows 11, Python 3.13.7 and pip 26.3 from the pre-existing `.venv`, CPU/RAM/disk, Git branch/status, missing Jupyter packages, commands and machine-specific setup. Added bounded, CPU-oriented `requirements.txt`; its dependency resolver dry-run succeeded for Python 3.13, with no packages installed. Dataset listing was filename-only.
+- **Status:** DONE
 
 ## Phase 1 — Dataset acquisition and inspection
 
-### T1.1 Confirm source files exist
-- Check for RUWV-NSR Version 5 original download in `data/raw/`.
-- Check for UCI Roman Urdu CSV in `data/raw/`.
-- If missing, tell the student exactly which official page/file is needed. Do not pretend to have access.
-- **Deliverable:** dataset presence report.
-- **Acceptance:** Each source file is present or explicitly marked BLOCKED with a student action.
-- **Status:** NOT STARTED
+**Phase status:** Audit and documentation complete; H1 conditionally approved. RUWV exact local provenance and lexical completeness remain open caveats for final research reporting. No preprocessing or Phase 2 implementation has started.
 
-### T1.2 Build dataset inspector
-- Support CSV and Excel files, including multiple Excel sheets.
-- Print/export filenames, sheets, shape, headers, dtypes, null counts, duplicates, small safe sample, and label distribution where applicable.
-- Avoid printing full datasets.
-- **Deliverable:** `notebooks/00_environment_and_data_audit.ipynb`, `reports/results/data_audit.json`.
-- **Acceptance:** Inspector runs on both source datasets and records observed schemas without hardcoded assumptions.
-- **Status:** NOT STARTED
+### T1.1 Locate and identify source files
+- Recursively inventory `data/raw/`, reporting exact filenames, extensions, folder paths, sizes, and hashes.
+- Check local source/version evidence against the official RUWV-NSR v5 and UCI pages. Do not infer identity from filenames alone or download if access needs a manual step.
+- **Deliverable:** inventory and source-evidence sections in `reports/results/phase_1_data_audit.md` and `data/manifest.json`.
+- **Acceptance:** Every local candidate is recorded; missing or uncertain provenance is explicit.
+- **Evidence:** Three CSV candidates are present: two RUWV-named files and the UCI-named file. At H1 on 2026-12-06, the student accepted both datasets as intended candidates and confirmed the observed field interpretations. Exact RUWV local provenance remains unverified; its lexical CSV has 5,219 rows versus 5,244 unique words in the published description, while the review file has 28,090 rows. Hashes and exact inventory are in `data/manifest.json`.
+- **Status:** DONE
 
-### T1.3 Create data manifest and coverage report
-- Record source URL, dataset version, local filenames, retrieval date, SHA-256, license, shapes, and observed schemas.
-- Calculate UCI token coverage against unambiguous RUWV canonical vocabulary after a documented tokenizer is available.
-- **Deliverable:** `data/manifest.json` and coverage summary.
-- **Acceptance:** Source provenance and actual file details are traceable. Low coverage is reported, not hidden.
-- **Status:** NOT STARTED
+### T1.2 Verify the existing project environment
+- Use only the existing `.venv`; install only dependencies already declared by `requirements.txt`.
+- Verify package imports/versions and register/select a project-specific kernel for clean notebook execution.
+- **Deliverable:** verified environment in the audit notebook and manifest.
+- **Acceptance:** Declared packages import in `.venv`, and notebook execution uses that environment.
+- **Evidence:** `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` succeeded. Python 3.13.7; NumPy 2.5.5; pandas 3.1.2; scikit-learn 1.9.1; matplotlib 3.11.2; openpyxl 3.1.5; JupyterLab 4.6.7; ipykernel 7.4.0; ipywidgets 8.1.9. Registered and used kernel `roman-urdu-project`.
+- **Status:** DONE
+
+### T1.3 Create and run the dataset audit notebook
+- Inspect every actual CSV/TSV/Excel file and every Excel sheet; detect encoding, delimiter, and header evidence; report shape, columns, dtypes, missingness, exact duplicate rows, safe samples, parse warnings, text/lexical field candidates, and sentiment labels.
+- Add assertions that discovered files load and reported schemas/shapes match the loaded data. Do not transform data or compute research metrics.
+- **Deliverable:** `notebooks/00_environment_and_data_audit.ipynb`.
+- **Acceptance:** Clean-kernel execution succeeds and all discovered file/sheet shape and integrity assertions pass.
+- **Evidence:** Fresh-kernel command `.\.venv\Scripts\jupyter.exe nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=roman-urdu-project --ExecutePreprocessor.timeout=300 notebooks\00_environment_and_data_audit.ipynb` succeeded. It inspected 3 CSV files / 3 file-sheet records; no TSV or Excel file was present. `nbformat` validation passed with zero execution errors. The manifest's observed shapes and hashes were independently checked against the loaded notebook outputs and raw file bytes.
+- **Status:** DONE
+
+### T1.4 Create the factual data manifest
+- Record official source URL, source version/release evidence, known-only retrieval date, source-stated license, exact local filenames, sizes, SHA-256, actual shapes, columns/dtypes, and inspection caveats.
+- Mark unverified provenance, retrieval dates, or license details explicitly.
+- **Deliverable:** `data/manifest.json`.
+- **Acceptance:** Manifest values come from official source evidence or inspected files; unknowns are not guessed.
+- **Evidence:** Manifest records all four raw-folder entries, hashes, per-file observations, source/license evidence, and H1 caveats. Retrieval dates are null because none were documented. The student confirmed CC BY 4.0 from the official Mendeley Version 5 record; exact local Version 5 provenance remains unverified.
+- **Status:** DONE
+
+### T1.5 Write the Phase 1 audit report
+- Summarize actual findings, missingness/duplicates, source/version ambiguity, limitations, and the H1 review request. Update README only if inspection proves a factual correction is required.
+- **Deliverables:** `reports/results/phase_1_data_audit.md`, this backlog evidence, and a Phase 1 entry in `docs/CHANGELOG.md`.
+- **Acceptance:** Report separates official page descriptions from observed file facts and does not claim unmeasured results.
+- **Evidence:** Report records schemas, row counts, raw label values, file issues, source/license caveats, and the student's conditional H1 approval. The unresolved 5,219-versus-5,244 RUWV lexical count and UCI's two-field metadata versus the local three-field file remain explicit. UCI field 2 is identified as legacy `unknown` based on Aziz et al. (2020), distinguished from arXiv:2010.16408, and preserved unchanged. README required no factual correction. Phase 1 coverage metrics and all preprocessing/modeling work remain deferred; no Phase 2 work was started.
+- **Status:** DONE
 
 ### Human gate H1
-Student confirms the files and observed columns are the intended dataset versions. Do not proceed with transformations if source identity or schema is unclear.
-- **Status:** NEEDS HUMAN REVIEW
+Student confirmed the intended dataset candidates and observed field interpretations, subject to the documented source and metadata discrepancies. No transformation or Phase 2 work is authorized by this approval.
+- **Status:** CONDITIONALLY APPROVED — 2026-12-06
+- **Evidence:** Student accepted the local RUWV-NSR and UCI files as intended candidates. RUWV exact provenance/completeness remains unverified without a receipt/archive comparison; local lexical count is 5,219 versus 5,244 published. UCI field 2 is identified as the legacy `unknown` field based on Aziz et al. (2020), distinguished from arXiv:2010.16408, and remains unchanged; the official metadata/local-file field-count discrepancy is unresolved. See `reports/results/phase_1_data_audit.md` and `data/manifest.json`.
 
 ## Phase 2 — Data preprocessing and lexical pair building
 
